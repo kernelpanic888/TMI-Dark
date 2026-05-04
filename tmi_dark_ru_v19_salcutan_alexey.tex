@@ -1,0 +1,472 @@
+
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\usepackage{enumitem}
+\setlist{nosep}
+\usepackage{microtype}
+\sloppy
+\newtheorem{theorem}{Теорема}
+\newtheorem{definition}{Определение}
+\newtheorem{hypothesis}{Гипотеза}
+\newtheorem{principle}{Принцип}
+\newcommand{\TMI}{\mathcal T_{MI}}
+\newcommand{\Dark}{\mathrm{Dark}}
+\newcommand{\DE}{\mathrm{DE}}
+\newcommand{\DM}{\mathrm{DM}}
+\newcommand{\GR}{\mathrm{GR}}
+\newcommand{\SM}{\mathrm{SM}}
+\newcommand{\LC}{\Lambda\mathrm{CDM}}
+\newcommand{\Cond}{\operatorname{Cond}}
+\newcommand{\Adm}{\operatorname{Adm}}
+\newcommand{\Struct}{\operatorname{Struct}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{TMI-Dark 1.9\\Тёмный сектор как интерфейсное поле\\\large Модуль Теории многообразных интерфейсов}
+\author{Салкуцан Алексей}
+\date{Версия 1.9}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Данный документ фиксирует модуль \textbf{TMI-Dark} внутри Теории многообразных интерфейсов. Модуль предлагает феноменологическую интерфейсно-полевую гипотезу: тёмная материя и тёмная энергия могут быть двумя режимами одного скрытого интерфейсного поля \(\chi_I\). Локальный кластеризуемый режим \(\chi_I^{local}\) интерпретируется как тёмная материя, а глобальный фоновый режим \(\chi_I^{global}\) - как тёмная энергия. Документ не утверждает, что природа тёмного сектора уже доказана; он формулирует проверяемую исследовательскую программу с математическими объектами, toy-моделью, следствиями, критериями проверки и честными ограничениями.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Статус модуля}
+
+\textbf{TMI-Dark} - это феноменологическая исследовательская модель физического слоя Теории многообразных интерфейсов.
+
+Корректный статус:
+\[
+\boxed{\text{TMI-Dark рассматривает тёмную материю и тёмную энергию как два возможных режима одного интерфейсного поля.}}
+\]
+
+Некорректный статус:
+\[
+\boxed{\text{TMI-Dark уже окончательно доказала природу тёмной материи и тёмной энергии.}}
+\]
+
+То есть модуль должен читаться как проверяемая гипотеза, а не как завершённая замена модели \(\LC\).
+
+\section{Главная гипотеза}
+
+\begin{hypothesis}[тёмный сектор как интерфейсное поле]
+Тёмный сектор является эффективным энергетико-импульсным вкладом интерфейсного поля:
+\[
+\boxed{
+T_{\mu\nu}^{dark}=T_{\mu\nu}^{I}[\chi_I,g].
+}
+\]
+\end{hypothesis}
+
+Полный тёмный сектор раскладывается как
+\[
+\boxed{
+T_{\mu\nu}^{dark}=T_{\mu\nu}^{DM}+T_{\mu\nu}^{DE}.
+}
+\]
+
+В интерфейсной форме:
+\[
+\boxed{
+\chi_I=\chi_I^{local}+\chi_I^{global}.
+}
+\]
+
+Феноменологически:
+\[
+\boxed{
+\chi_I(x,t)=\chi_0(t)+\delta\chi(x,t),
+}
+\]
+где \(\chi_0(t)\) - глобальный фоновый режим, а \(\delta\chi(x,t)\) - локальные возмущения.
+
+\section{Центральная формула}
+
+\[
+\boxed{
+DarkSector_{TMI}=DE_I+DM_I=\chi_I^{global}+\chi_I^{local}.
+}
+\]
+
+Или:
+\[
+\boxed{
+DarkSector_{TMI}=\chi_0(t)+\delta\chi(x,t).
+}
+\]
+
+Смысл:
+\[
+\boxed{\text{тёмная энергия - глобальный фоновый режим интерфейсного поля;}}
+\]
+\[
+\boxed{\text{тёмная материя - локальный кластеризуемый режим интерфейсного поля.}}
+\]
+
+\section{Физическая интерпретация}
+
+\subsection{Тёмная материя}
+
+\[
+\boxed{DM_I=\chi_I^{local}.}
+\]
+
+Тёмная материя в ТМИ - это локальная скрытая интерфейсная структура, которая гравитационно проявляется, но почти не взаимодействует с электромагнитным каналом:
+\[
+\boxed{\Cond_G(\chi_I)>0,\qquad \Cond_{EM}(\chi_I)\approx0.}
+\]
+
+Коротко:
+\[
+\boxed{\text{видна гравитации, невидима свету.}}
+\]
+
+Более строго:
+\[
+\boxed{
+I_{DM}:\quad \Cond_G(I_{DM})\to1,\qquad \Cond_{EM}(I_{DM})\to0.
+}
+\]
+
+\subsection{Тёмная энергия}
+
+\[
+\boxed{DE_I=\chi_I^{global}.}
+\]
+
+Тёмная энергия в ТМИ - это глобальное интерфейсное напряжение геометрии. В минимальном скалярном приближении:
+\[
+\boxed{
+\rho_I^{global}=\frac12\dot\chi_0^2+V(\chi_0),
+}
+\]
+\[
+\boxed{
+p_I^{global}=\frac12\dot\chi_0^2-V(\chi_0).
+}
+\]
+
+Параметр состояния:
+\[
+\boxed{
+w_I=\frac{p_I^{global}}{\rho_I^{global}}
+=\frac{\frac12\dot\chi_0^2-V(\chi_0)}{\frac12\dot\chi_0^2+V(\chi_0)}.
+}
+\]
+
+Если
+\[
+\boxed{\dot\chi_0^2\ll V(\chi_0),}
+\]
+то
+\[
+\boxed{w_I\approx-1.}
+\]
+
+Следовательно, глобальный режим интерфейсного поля ведёт себя как тёмная энергия.
+
+\section{Минимальный потенциал}
+
+Рабочий потенциал TMI-Dark:
+\[
+\boxed{
+V(\chi_I)=V_0+\frac12m_I^2\chi_I^2+\frac{\beta_I}{4}\chi_I^4.
+}
+\]
+
+Здесь:
+\begin{itemize}
+\item \(V_0\) - фоновая интерфейсная энергия, дающая режим \(DE\);
+\item \(m_I\) - масштаб локальных возбуждений, дающий режим \(DM\);
+\item \(\beta_I\) - самодействие интерфейсного поля.
+\end{itemize}
+
+Если есть связь с кривизной:
+\[
+\boxed{
+m_{\mathrm{eff}}^2=m_I^2+3\beta_I\chi_0^2+\xi_I R.
+}
+\]
+
+Это важный признак ТМИ: локальный тёмный режим может зависеть от геометрии.
+
+\section{Минимальная система уравнений}
+
+\[
+\boxed{\chi_I(x,t)=\chi_0(t)+\delta\chi(x,t).}
+\]
+
+Фоновое уравнение:
+\[
+\boxed{
+\ddot\chi_0+3H\dot\chi_0+V'(\chi_0)+\xi_I R\chi_0=J_0.
+}
+\]
+
+Уравнение локальных возмущений:
+\[
+\boxed{
+\delta\ddot\chi+3H\delta\dot\chi-\frac{\nabla^2}{a^2}\delta\chi+m_{\mathrm{eff}}^2\delta\chi=\delta J_I.
+}
+\]
+
+Глобальная плотность и давление:
+\[
+\boxed{
+\rho_{DE}^{I}=\frac12\dot\chi_0^2+V(\chi_0),
+\qquad
+p_{DE}^{I}=\frac12\dot\chi_0^2-V(\chi_0).
+}
+\]
+
+Локальная плотность:
+\[
+\boxed{
+\rho_{DM}^{I}\approx
+\frac12(\delta\dot\chi)^2+
+\frac12\frac{|\nabla\delta\chi|^2}{a^2}+
+\frac12m_{\mathrm{eff}}^2(\delta\chi)^2.
+}
+\]
+
+Гравитационный потенциал локального режима:
+\[
+\boxed{
+\nabla^2\Phi_I=4\pi G\rho_{DM}^{I}.
+}
+\]
+
+\section{Главные следствия}
+
+\subsection{Следствие 1: кривые вращения}
+
+Локальный интерфейсный режим должен давать дополнительную массу:
+\[
+\boxed{
+\chi_I^{local}\Rightarrow \rho_I^{local}\Rightarrow\Delta v_c^2(r).
+}
+\]
+
+Где:
+\[
+\boxed{
+M_I(r)=4\pi\int_0^r\rho_I^{local}(r')r'^2dr',
+}
+\]
+\[
+\boxed{
+\Delta v_c^2(r)=\frac{GM_I(r)}{r}.
+}
+\]
+
+\subsection{Следствие 2: гравитационное линзирование}
+
+Та же локальная интерфейсная плотность должна линзировать свет:
+\[
+\boxed{
+\chi_I^{local}\Rightarrow\Delta\alpha_{lens}.
+}
+\]
+
+Формально:
+\[
+\boxed{
+\Delta\alpha=\alpha_{obs}-\alpha_{vis}=\alpha_I[\rho_I^{local}].
+}
+\]
+
+\subsection{Следствие 3: ускоренное расширение}
+
+Если \(w_I\approx-1\), то глобальный режим даёт ускоренное расширение:
+\[
+\boxed{
+\chi_I^{global}\Rightarrow w_I\approx-1\Rightarrow \ddot a>0.
+}
+\]
+
+\subsection{Следствие 4: связь с интерфейсной декогеренцией}
+
+В ТМИ интерфейсное поле также связано со скоростью интерфейсной декогеренции:
+\[
+\boxed{
+\Gamma_I=\lambda_I\|\chi_I\|^2.
+}
+\]
+
+Тогда:
+\[
+\boxed{
+\rho_I^{local}\uparrow\Rightarrow \|\chi_I\|^2\uparrow\Rightarrow\Gamma_I\uparrow.
+}
+\]
+
+Цепочка:
+\[
+\boxed{
+DarkSector\Rightarrow\chi_I\Rightarrow\Gamma_I\Rightarrow\Struct_I.
+}
+\]
+
+\section{Проверяемые величины}
+
+Минимальный набор наблюдаемых выходов:
+\[
+\boxed{
+\mathcal O_{TMI-Dark}=\{w_I(z),H(z),\rho_{DM}^{I}(r,z),\Delta v_c^2(r),\Delta\alpha_{lens},G_{\mathrm{eff}}(k,z),\Gamma_I\}.
+}
+\]
+
+Статистическая форма:
+\[
+\boxed{
+y_i=y_i^{\LC}+\Delta y_i^{TMI}+\varepsilon_i.
+}
+\]
+
+Параметры модели:
+\[
+\boxed{
+\Theta_{TMI}=\{V_0,m_I,\beta_I,\xi_I,\lambda_I,\chi_0,\dot\chi_0,A_I\}.
+}
+\]
+
+\section{Отличие от \texorpdfstring{\(\LC\)}{Lambda-CDM}}
+
+\begin{longtable}{p{0.25\textwidth}p{0.32\textwidth}p{0.32\textwidth}}
+\toprule
+Область & \(\LC\) & TMI-Dark \\
+\midrule
+Тёмная материя & отдельная компонента & локальный режим \(\chi_I^{local}\) \\
+Тёмная энергия & \(\Lambda\) или отдельный сектор & глобальный режим \(\chi_I^{global}\) \\
+Связь DM-DE & обычно отсутствует & возможна через одно поле \(\chi_I\) \\
+Параметр \(w\) & строго \(w=-1\) для \(\Lambda\) & \(w_I\approx-1\), возможна динамика \\
+Линзирование & через тёмную массу & через локальную интерфейсную плотность \\
+Рост структуры & через стандартный \(G\) & возможен \(G_{\mathrm{eff}}(k,z)\) \\
+Декогеренция & не связана с тёмным сектором & \(\rho_I\rightarrow\Gamma_I\) \\
+\bottomrule
+\end{longtable}
+
+\section{Критерии поддержки}
+
+TMI-Dark усиливается, если:
+\[
+\boxed{w_I(z)\approx-1,\quad\text{но допускает малую динамику;}}
+\]
+\[
+\boxed{\rho_I^{local}\text{ одновременно объясняет }\Delta v_c^2(r)\text{ и }\Delta\alpha_{lens};}
+\]
+\[
+\boxed{\text{остатки тёмного профиля коррелируют с }R\text{ при }\xi_I\neq0;}
+\]
+\[
+\boxed{\rho_I^{local}\leftrightarrow\Gamma_I;}
+\]
+\[
+\boxed{AIC_{TMI}\leq AIC_{\LC}\quad\text{или}\quad BIC_{TMI}\leq BIC_{\LC}.}
+\]
+
+\section{Критерии ослабления}
+
+TMI-Dark ослабевает, если:
+\[
+\boxed{w=-1\text{ строго и без признаков динамики;}}
+\]
+\[
+\boxed{\rho_I^{local}\text{ не объясняет одновременно вращение и линзирование;}}
+\]
+\[
+\boxed{\text{нет следов зависимости от кривизны при }\xi_I\neq0;}
+\]
+\[
+\boxed{\Delta\Gamma_I\text{ никак не связана с }\rho_I;}
+\]
+\[
+\boxed{AIC/BIC\text{ хуже, чем у }\LC.}
+\]
+
+\section{Честные ограничения}
+
+\begin{enumerate}
+\item Модуль не доказывает, что реальная тёмная материя точно равна \(\chi_I^{local}\).
+\item Модуль не доказывает, что реальная тёмная энергия точно равна \(\chi_I^{global}\).
+\item Параметры \(V_0,m_I,\beta_I,\xi_I,\lambda_I,A_I\) пока феноменологические.
+\item Профиль \(\rho_I^{local}(r)\) пока не закрыт окончательно.
+\item Связь \(\rho_I\leftrightarrow\Gamma_I\) является теоретическим предсказанием, а не подтверждённым фактом.
+\item Модель пока не является готовой заменой \(\LC\).
+\end{enumerate}
+
+\section{Короткий паспорт}
+
+\[
+\boxed{TMI\text{-}Dark:\quad \chi_I=\chi_0+\delta\chi.}
+\]
+\[
+\boxed{\chi_0\Rightarrow DE,\qquad \delta\chi\Rightarrow DM.}
+\]
+\[
+\boxed{V(\chi_I)=V_0+\frac12m_I^2\chi_I^2+\frac{\beta_I}{4}\chi_I^4.}
+\]
+\[
+\boxed{\dot\chi_0^2\ll V(\chi_0)\Rightarrow w_I\approx-1.}
+\]
+\[
+\boxed{\delta\chi\text{ осциллирует}\Rightarrow\langle p\rangle\approx0,\quad\rho\propto a^{-3}.}
+\]
+\[
+\boxed{\rho_I^{local}\Rightarrow\Delta v_c^2,\ \Delta\alpha_{lens}.}
+\]
+\[
+\boxed{\rho_I\Rightarrow\Gamma_I.}
+\]
+
+Итоговая формула:
+\[
+\boxed{\text{тёмный сектор}=\text{скрытая динамика интерфейсного поля Вселенной}.}
+\]
+
+\section{Место модуля в общей ТМИ}
+
+\[
+\boxed{
+\TMI\supset\{TMI\text{-}QG,\ TMI\text{-}Dark,\ TMI\text{-}BH,\ TMI\text{-}ToE\}.
+}
+\]
+
+Функция TMI-Dark:
+\[
+\boxed{\text{описать тёмный сектор как скрытый интерфейсный режим геометрии.}}
+\]
+
+Связь с главным физическим слоем ТМИ:
+\[
+\boxed{\text{геометрия задаёт область возможного;}}
+\]
+\[
+\boxed{\text{квантовая физика задаёт распределение возможного;}}
+\]
+\[
+\boxed{\text{интерфейс переводит возможность в структуру;}}
+\]
+\[
+\boxed{\text{тёмный сектор задаёт скрытую интерфейсную динамику геометрии.}}
+\]
+
+\end{document}
